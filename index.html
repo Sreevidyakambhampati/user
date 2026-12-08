@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#70232F" />
+    <title>Vangaveeti Asha Kiran — Official Website</title>
+    <meta name="description" content="The official website of Vangaveeti Asha Kiran. Her journey, public service, events, updates and ways to connect." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600&family=Noto+Serif+Telugu:wght@400;500;600&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <!--
+      Netlify Forms detection form. Netlify scans this static HTML at deploy time
+      so that submissions from the React Public Connect form (VITE_ENQUIRY_MODE=netlify)
+      are accepted. It is hidden and never shown to visitors.
+    -->
+    <form name="public-connect" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input name="bot-field" />
+      <input name="reference" />
+      <input name="fullName" />
+      <input name="mobile" />
+      <input name="email" />
+      <input name="district" />
+      <input name="purpose" />
+      <input name="subject" />
+      <textarea name="message"></textarea>
+      <input type="file" name="attachment" />
+    </form>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

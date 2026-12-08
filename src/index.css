@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------
+   Design tokens — shared with the admin app (same values).
+   ------------------------------------------------------------ */
+@theme {
+  --color-maroon: #70232F;
+  --color-maroon-900: #45141D;
+  --color-maroon-800: #571B25;
+  --color-maroon-50: #F7EEEF;
+  --color-burg: #A63D45;
+  --color-gold: #D4B477;
+  --color-gold-ink: #7A5E2A;
+  --color-gold-l: #F1E7D1;
+  --color-ivory: #F7F4EF;
+  --color-ivory-2: #EFE9DF;
+  --color-ink: #252525;
+  --color-char: #2F2B2A;
+  --color-mute: #655D58;
+  --color-line: #E4DCD0;
+  --color-night: #1F1A1A;
+  --color-ok: #256B4B;
+  --color-ok-bg: #E6F2EB;
+  --color-err: #AF2A22;
+  --color-err-bg: #FBE8E6;
+  --color-warn: #8A5A0E;
+  --color-warn-bg: #FBF0DA;
+
+  --font-serif: "Cormorant Garamond", "Noto Serif Telugu", Georgia, serif;
+  --font-sans: "Inter", "Noto Sans Telugu", system-ui, -apple-system, sans-serif;
+  --font-telugu: "Noto Serif Telugu", serif;
+
+  --shadow-soft: 0 10px 28px -12px rgba(45, 20, 26, 0.18);
+  --shadow-lift: 0 30px 70px -24px rgba(45, 20, 26, 0.35);
+
+  --animate-shimmer: shimmer 1.4s linear infinite;
+  @keyframes shimmer { from { background-position: -200% 0 } to { background-position: 200% 0 } }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-ivory text-ink font-sans antialiased; }
+  :lang(te) body, [lang="te"] { line-height: 1.75; }
+  h1, h2, h3, h4 { text-wrap: balance; }
+  :focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; border-radius: 4px; }
+  ::selection { background: var(--color-gold-l); color: var(--color-maroon-900); }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8 lg:px-14; }
+  .eyebrow { @apply flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.26em] text-gold-ink; }
+  .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--color-gold); flex: none; }
+  .eyebrow-center { @apply justify-center; }
+  .h-section { @apply mt-3 font-serif text-4xl leading-[1.05] font-medium text-char md:text-5xl; }
+  .h-section em { @apply text-maroon; }
+  .lead { @apply text-base leading-relaxed text-mute md:text-[17px]; }
+  .gline { height: 1px; background: linear-gradient(90deg, transparent, var(--color-gold), transparent); }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full bg-maroon-50 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-maroon; }
+  .chip-gold { @apply bg-gold-l text-gold-ink; }
+  .card { @apply overflow-hidden rounded-md border border-line bg-white; }
+  .skeleton { background: linear-gradient(90deg, #EDE7DD 0%, #F6F2EC 50%, #EDE7DD 100%); background-size: 200% 100%; @apply animate-shimmer rounded-md; }
+}
+
+/* ------------------------------------------------------------
+   Photo placeholders (used whenever no image has been uploaded)
+   ------------------------------------------------------------ */
+.ph { position: relative; overflow: hidden; background: linear-gradient(155deg, #E8DFD3 0%, #D5C7B5 55%, #C4B29D 100%); }
+.ph::after { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 80% at 70% 10%, rgba(255,255,255,.45), transparent 55%); pointer-events: none; }
+.ph.person::before { content: ""; position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: 62%; height: 88%; z-index: 1; opacity: .85;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 240'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23A8927C'/%3E%3Cstop offset='1' stop-color='%23826C58'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M100 18c26 0 44 20 44 47 0 30-19 55-44 55s-44-25-44-55c0-27 18-47 44-47zM22 240c2-56 34-92 78-92s76 36 78 92z'/%3E%3C/svg%3E") bottom center / contain no-repeat; }
+.ph.dark { background: linear-gradient(155deg, #5B2730 0%, #3E1A21 60%, #2B1418 100%); }
+.ph.dark.person::before { filter: brightness(.55) sepia(.4); }
+.ph.scene { background: linear-gradient(180deg, #E9E0D2 0%, #DCCDB8 48%, #B9A58D 48.5%, #A8937A 100%); }
+.ph.scene::before { content: ""; position: absolute; left: 0; right: 0; bottom: 30%; height: 30%; z-index: 1; opacity: .55;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 80' preserveAspectRatio='none'%3E%3Cg fill='%238B7660'%3E%3Ccircle cx='30' cy='38' r='9'/%3E%3Crect x='19' y='48' width='22' height='32' rx='9'/%3E%3Ccircle cx='72' cy='34' r='10'/%3E%3Crect x='60' y='45' width='24' height='35' rx='10'/%3E%3Ccircle cx='118' cy='40' r='8'/%3E%3Crect x='108' y='49' width='20' height='31' rx='8'/%3E%3Ccircle cx='165' cy='30' r='11'/%3E%3Crect x='152' y='42' width='26' height='38' rx='11'/%3E%3Ccircle cx='214' cy='37' r='9'/%3E%3Crect x='203' y='47' width='22' height='33' rx='9'/%3E%3Ccircle cx='258' cy='33' r='10'/%3E%3Crect x='246' y='44' width='24' height='36' rx='10'/%3E%3Ccircle cx='305' cy='39' r='9'/%3E%3Crect x='294' y='49' width='22' height='31' rx='9'/%3E%3Ccircle cx='350' cy='31' r='10'/%3E%3Crect x='338' y='42' width='24' height='38' rx='10'/%3E%3Ccircle cx='388' cy='38' r='8'/%3E%3Crect x='378' y='48' width='20' height='32' rx='8'/%3E%3C/g%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+.ph.warm { background: linear-gradient(155deg, #EEDFCB 0%, #D9BC95 60%, #B8936A 100%); }
+.ph.rose { background: linear-gradient(155deg, #EAD5D3 0%, #C9A3A1 60%, #9E7270 100%); }
+.ph.slate { background: linear-gradient(155deg, #E1E1DD 0%, #C1BEB6 60%, #97918A 100%); }
+.ph.scene.warm { background: linear-gradient(180deg, #EEDFCB 0%, #E0C7A4 48%, #C4A27A 48.5%, #B08B62 100%); }
+.ph.scene.rose { background: linear-gradient(180deg, #EAD5D3 0%, #D6B5B2 48%, #B38784 48.5%, #9E7270 100%); }
+.ph.scene.slate { background: linear-gradient(180deg, #E4E3DF 0%, #CFCCC5 48%, #A9A39B 48.5%, #97918A 100%); }
+
+.arch { border-radius: 999px 999px 6px 6px; }
