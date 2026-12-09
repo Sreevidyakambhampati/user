@@ -21,6 +21,7 @@ export function toApiError(error, fallback = 'Something went wrong. Please try a
     let fieldErrors = {}
     if (data?.errors && typeof data.errors === 'object' && !Array.isArray(data.errors)) fieldErrors = data.errors
     if (Array.isArray(data?.fieldErrors)) data.fieldErrors.forEach((f) => { fieldErrors[f.field] = f.message })
+    else if (data?.fieldErrors && typeof data.fieldErrors === 'object') fieldErrors = { ...fieldErrors, ...data.fieldErrors }
     const message = data?.message || (status >= 500 ? 'The server had a problem. Please try again shortly.' : fallback)
     return new ApiError(message, { status, fieldErrors, cause: error })
   }

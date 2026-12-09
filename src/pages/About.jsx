@@ -8,11 +8,11 @@ import { Reveal } from '../components/ui/Common'
 
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI']
 
-function Section({ eyebrow, title, em, text, tone, reverse, link }) {
+function Section({ eyebrow, title, em, text, tone, image, reverse, link }) {
   return (
     <Reveal>
       <div className="grid items-center gap-10 border-t border-line py-14 md:grid-cols-2 md:gap-16">
-        <Photo tone={tone} alt="" className={`h-72 rounded md:h-[380px] ${reverse ? 'md:order-2' : ''}`} />
+        <Photo src={image} tone={tone} alt="" className={`h-72 rounded md:h-[380px] ${reverse ? 'md:order-2' : ''}`} />
         <div>
           <div className="eyebrow">{eyebrow}</div>
           <h2 className="mt-3 mb-4 font-serif text-4xl leading-tight font-medium text-char md:text-[40px]">{title} <em className="text-maroon">{em}</em></h2>
@@ -47,9 +47,9 @@ export default function About() {
         </div>
       </section>
 
-      <Section eyebrow="Personal Background" title="Where it all" em="began" text={a.background || ''} tone="warm person" />
-      <Section eyebrow="Family Legacy" title="A legacy carried" em="forward" text={a.legacy || ''} tone="dark person" reverse />
-      <Section eyebrow="Public Journey" title="Stepping into" em="public life" text={a.journey || ''} tone="scene" link={<TextLink to="/journey">See the full timeline<ArrowRight size={14} /></TextLink>} />
+      <Section eyebrow="Personal Background" title="Where it all" em="began" text={a.background || ''} image={a.backgroundImage} tone="warm person" />
+      <Section eyebrow="Family Legacy" title="A legacy carried" em="forward" text={a.legacy || ''} image={a.legacyImage} tone="dark person" reverse />
+      <Section eyebrow="Public Journey" title="Stepping into" em="public life" text={a.journey || ''} image={a.journeyImage} tone="scene" link={<TextLink to="/journey">See the full timeline<ArrowRight size={14} /></TextLink>} />
 
       <section className="border-t border-line pt-14 text-center">
         <div className="eyebrow eyebrow-center">Vision &amp; Values</div>

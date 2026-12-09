@@ -2,7 +2,7 @@
 // Telugu strings should be reviewed by a native editor before launch.
 export const strings = {
   en: {
-    nav: { home: 'Home', about: 'About', journey: 'Her Journey', service: 'Public Service', events: 'Events', updates: 'Updates', gallery: 'Gallery', social: 'Social Media', contact: 'Contact' },
+    nav: { home: 'Home', about: 'About', journey: 'Her Journey', service: 'Public Service', events: 'Events', updates: 'Updates', gallery: 'Gallery', social: 'Social Media', appointments: 'Appointments', contact: 'Contact' },
     officialWebsite: 'Official Website',
     knowJourney: 'Know Her Journey',
     connectWithHer: 'Connect With Her',
@@ -58,7 +58,7 @@ export const strings = {
     privacy: 'Privacy Policy',
   },
   te: {
-    nav: { home: 'హోమ్', about: 'పరిచయం', journey: 'ఆమె ప్రయాణం', service: 'ప్రజా సేవ', events: 'కార్యక్రమాలు', updates: 'తాజా సమాచారం', gallery: 'గ్యాలరీ', social: 'సోషల్ మీడియా', contact: 'సంప్రదించండి' },
+    nav: { home: 'హోమ్', about: 'పరిచయం', journey: 'ఆమె ప్రయాణం', service: 'ప్రజా సేవ', events: 'కార్యక్రమాలు', updates: 'తాజా సమాచారం', gallery: 'గ్యాలరీ', social: 'సోషల్ మీడియా', appointments: 'అపాయింట్‌మెంట్', contact: 'సంప్రదించండి' },
     officialWebsite: 'అధికారిక వెబ్‌సైట్',
     knowJourney: 'ఆమె ప్రయాణం తెలుసుకోండి',
     connectWithHer: 'ఆమెను సంప్రదించండి',

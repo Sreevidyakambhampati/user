@@ -14,7 +14,7 @@ export function Footer() {
   const year = new Date().getFullYear()
 
   const explore = [['about', '/about'], ['journey', '/journey'], ['service', '/public-service'], ['events', '/events'], ['updates', '/updates']]
-  const media = [['gallery', '/gallery'], ['social', '/social'], ['contact', '/connect']]
+  const media = [['gallery', '/gallery'], ['social', '/social'], ['appointments', '/appointments'], ['contact', '/connect']]
 
   return (
     <footer className="bg-night pt-16 pb-28 text-[#BDB3AA] md:pt-20 md:pb-8">

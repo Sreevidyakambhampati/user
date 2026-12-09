@@ -13,6 +13,7 @@ const Updates = lazy(() => import('./pages/Updates'))
 const UpdateDetail = lazy(() => import('./pages/UpdateDetail'))
 const Gallery = lazy(() => import('./pages/Gallery'))
 const Social = lazy(() => import('./pages/Social'))
+const Appointments = lazy(() => import('./pages/Appointments'))
 const Connect = lazy(() => import('./pages/Connect'))
 const ThankYou = lazy(() => import('./pages/ThankYou'))
 const Privacy = lazy(() => import('./pages/Misc').then((m) => ({ default: m.Privacy })))
@@ -35,6 +36,7 @@ const router = createBrowserRouter([
       { path: 'updates/:slug', element: page(UpdateDetail) },
       { path: 'gallery', element: page(Gallery) },
       { path: 'social', element: page(Social) },
+      { path: 'appointments', element: page(Appointments) },
       { path: 'connect', element: page(Connect) },
       { path: 'connect/thank-you', element: page(ThankYou) },
       { path: 'privacy', element: page(Privacy) },
